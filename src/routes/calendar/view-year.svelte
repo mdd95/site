@@ -1,10 +1,10 @@
 <script lang="ts">
     import { goto } from '$app/navigation';
     import { page } from '$app/state';
-
     import ChevronLeft from '@lucide/svelte/icons/chevron-left';
     import ChevronRight from '@lucide/svelte/icons/chevron-right';
 
+    import { setParameter } from './context.js';
     import { getConfig } from './page-context.svelte.js';
     import { createWeekdayNames } from './page-utils.js';
 
@@ -25,18 +25,11 @@
     async function navigateYear(offset: number) {
         const targetYear = Math.min(Math.max(year + offset, MIN_YEAR), MAX_YEAR);
         if (targetYear === year) return;
-
-        const url = new URL(page.url.href);
-        url.searchParams.set(PARAM_NAME, String(targetYear));
-
-        await goto(url);
+        setParameter(PARAM_NAME, String(targetYear));
     }
 
     async function navigateThisYear() {
-        const url = new URL(page.url.href);
-        url.searchParams.set(PARAM_NAME, String(today.year));
-
-        await goto(url);
+        setParameter(PARAM_NAME, String(today.year));
     }
 </script>
 

@@ -1,7 +1,8 @@
 <script lang="ts">
+    import { resolve } from '$app/paths';
     import { Sun, Moon } from 'lucide';
     import { MorphIcon } from 'morphicons/svelte';
-    import { resolve } from '$app/paths';
+
     import { getMode, toggleMode } from '#lib/client/theme.svelte.js';
 </script>
 

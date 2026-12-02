@@ -1,4 +1,5 @@
 import { onMount } from 'svelte';
+
 import { ARR_COLORS, ARR_MODES, KEY_COLOR, KEY_MODE, SET_MODES, setMode } from './theme.svelte.js';
 
 const preload: (params: typeof config) => void = ([key, arr]) => {

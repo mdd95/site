@@ -1,9 +1,9 @@
 <script lang="ts">
-    import { onMount } from 'svelte';
-    import { nanoid } from 'nanoid';
-    import * as v from 'valibot';
     import PlusIcon from '@lucide/svelte/icons/plus';
     import TrashIcon from '@lucide/svelte/icons/trash';
+    import { nanoid } from 'nanoid';
+    import { onMount } from 'svelte';
+    import * as v from 'valibot';
 
     type CalendarEvents = {
         id: string;

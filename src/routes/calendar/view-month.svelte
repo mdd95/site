@@ -1,10 +1,10 @@
 <script lang="ts">
     import { goto } from '$app/navigation';
     import { page } from '$app/state';
-
     import ChevronLeft from '@lucide/svelte/icons/chevron-left';
     import ChevronRight from '@lucide/svelte/icons/chevron-right';
 
+    import { setParameter } from './context.js';
     import { getConfig } from './page-context.svelte.js';
     import { createWeekdayNames } from './page-utils.js';
 
@@ -29,23 +29,16 @@
     const dayOfWeek = $derived(firstDay.dayOfWeek % 7);
     const daysInMonth = $derived(firstDay.daysInMonth);
 
-    async function navigateMonth(offset: number) {
+    function navigateMonth(offset: number) {
         const date = new Date(year, month + offset - 1, 1);
-        const url = new URL(page.url.href);
-
-        url.searchParams.set(
+        setParameter(
             PARAM_NAME,
             `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
         );
-
-        await goto(url);
     }
 
-    async function gotoCurrentMonth() {
-        const url = new URL(page.url.href);
-        url.searchParams.set(PARAM_NAME, `${today.year}-${String(today.month).padStart(2, '0')}`);
-
-        await goto(url);
+    function gotoCurrentMonth() {
+        setParameter(PARAM_NAME, `${today.year}-${String(today.month).padStart(2, '0')}`);
     }
 </script>
 

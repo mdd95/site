@@ -1,7 +1,8 @@
 <script lang="ts">
     import { beforeNavigate } from '$app/navigation';
-    import { MediaQuery } from 'svelte/reactivity';
     import Menu from '@lucide/svelte/icons/menu';
+    import { MediaQuery } from 'svelte/reactivity';
+
     import Sidenav from './sidenav.svelte';
 
     let propsId = $props.id();

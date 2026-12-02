@@ -5,7 +5,9 @@
     import favicon from '#lib/assets/favicon.svg';
     import { initTheme, preloadScript } from '#lib/client/theme-preload.js';
 
-    let { children } = $props();
+    import type { LayoutProps } from './$types';
+
+    let { children }: LayoutProps = $props();
     initTheme();
 </script>
 

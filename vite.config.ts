@@ -18,6 +18,10 @@ export default defineConfig({
         categories: {
             correctness: 'warn'
         },
+        options: {
+            typeAware: true,
+            typeCheck: true
+        },
         env: {
             builtin: true,
             browser: true,
@@ -29,6 +33,7 @@ export default defineConfig({
             '**/.vercel',
             '**/.netlify',
             '**/.wrangler',
+            '**/.cloudflare',
             '.svelte-kit',
             'build',
             '**/.DS_Store',
@@ -38,7 +43,10 @@ export default defineConfig({
             '!**/.env.example',
             '!**/.env.test',
             '**/vite.config.js.timestamp-*',
-            '**/vite.config.ts.timestamp-*'
+            '**/vite.config.ts.timestamp-*',
+            '!**/.vscode/',
+            '!.vscode/settings.json',
+            '!.vscode/extensions.json'
         ],
         rules: {
             'constructor-super': 'error',
@@ -142,23 +150,46 @@ export default defineConfig({
             'svelte/system': 'error',
             'svelte/valid-each-key': 'error',
             'svelte/valid-prop-names-in-kit-pages': 'error',
+            'typescript/await-thenable': 'error',
             'typescript/ban-ts-comment': 'error',
+            'typescript/no-array-delete': 'error',
+            'typescript/no-base-to-string': 'error',
             'typescript/no-duplicate-enum-values': 'error',
+            'typescript/no-duplicate-type-constituents': 'error',
             'typescript/no-empty-object-type': 'error',
             'typescript/no-explicit-any': 'error',
             'typescript/no-extra-non-null-assertion': 'error',
+            'typescript/no-floating-promises': 'error',
+            'typescript/no-for-in-array': 'error',
+            'typescript/no-implied-eval': 'error',
             'typescript/no-misused-new': 'error',
+            'typescript/no-misused-promises': 'error',
             'typescript/no-namespace': 'error',
             'typescript/no-non-null-asserted-optional-chain': 'error',
+            'typescript/no-redundant-type-constituents': 'error',
             'typescript/no-require-imports': 'error',
             'typescript/no-this-alias': 'error',
+            'typescript/no-unnecessary-type-assertion': 'error',
             'typescript/no-unnecessary-type-constraint': 'error',
+            'typescript/no-unsafe-argument': 'error',
+            'typescript/no-unsafe-assignment': 'error',
+            'typescript/no-unsafe-call': 'error',
             'typescript/no-unsafe-declaration-merging': 'error',
+            'typescript/no-unsafe-enum-comparison': 'error',
             'typescript/no-unsafe-function-type': 'error',
+            'typescript/no-unsafe-member-access': 'error',
+            'typescript/no-unsafe-return': 'error',
+            'typescript/no-unsafe-unary-minus': 'error',
             'typescript/no-wrapper-object-types': 'error',
+            'typescript/only-throw-error': 'error',
             'typescript/prefer-as-const': 'error',
             'typescript/prefer-namespace-keyword': 'error',
+            'typescript/prefer-promise-reject-errors': 'error',
+            'typescript/require-await': 'error',
+            'typescript/restrict-plus-operands': 'error',
+            'typescript/restrict-template-expressions': 'error',
             'typescript/triple-slash-reference': 'error',
+            'typescript/unbound-method': 'error',
             'vite-plus/prefer-vite-plus-imports': 'error'
         },
         overrides: [
@@ -205,18 +236,15 @@ export default defineConfig({
                     $host: 'readonly'
                 }
             }
-        ],
-        options: {
-            typeAware: true,
-            typeCheck: true
-        }
+        ]
     },
     fmt: {
-        tabWidth: 4,
-        singleQuote: true,
-        trailingComma: 'none',
         printWidth: 100,
+        singleQuote: true,
+        sortImports: true,
         sortPackageJson: true,
+        tabWidth: 4,
+        trailingComma: 'none',
         svelte: {},
         associations: [
             {
@@ -238,9 +266,15 @@ export default defineConfig({
             compilerOptions: {
                 // Force runes mode for the project, except for libraries. Can be removed in svelte 6.
                 runes: ({ filename }) =>
-                    filename.split(/[/\\]/).includes('node_modules') ? undefined : true
+                    filename.split(/[/\\]/).includes('node_modules') ? undefined : true,
+                experimental: { async: true }
             },
-            adapter: adapter()
+
+            // adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
+            // If your environment is not supported, or you settled on a specific environment, switch out the adapter.
+            // See https://svelte.dev/docs/kit/adapters for more information about adapters.
+            adapter: adapter(),
+            experimental: { remoteFunctions: true }
         })
     ])
 });

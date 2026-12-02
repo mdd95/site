@@ -1,13 +1,13 @@
 <script lang="ts">
     import { page } from '$app/state';
-    import YearView from './view-year.svelte';
-    import MonthView from './view-month.svelte';
+
     import HeaderTab from './header-tab.svelte';
+    import { Config, setConfig } from './page-context.svelte.js';
+    import PanelEvents from './panel-events.svelte';
     import SidenavDialog from './sidenav-dialog.svelte';
     import Sidenav from './sidenav.svelte';
-    import PanelEvents from './panel-events.svelte';
-
-    import { Config, setConfig } from './page-context.svelte.js';
+    import MonthView from './view-month.svelte';
+    import YearView from './view-year.svelte';
 
     setConfig(new Config());
 </script>
