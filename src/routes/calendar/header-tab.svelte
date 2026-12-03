@@ -1,25 +1,63 @@
 <script lang="ts">
-    import { goto } from '$app/navigation';
     import { page } from '$app/state';
 
-    const views = [
-        { label: 'Year', value: 'year' },
-        { label: 'Month', value: 'month' },
-        { label: 'Day', value: 'day' }
-    ] as const;
+    import { setParameter } from './context.js';
 
-    const params = $derived(Object.fromEntries(page.url.searchParams));
+    function join(arr: number[], sep: string) {
+        return arr.map((val) => String(val).padStart(2, '0')).join(sep);
+    }
+
+    async function setView(view: string) {
+        const now = new Date();
+
+        let y = now.getFullYear();
+        let m = now.getMonth();
+        let d = now.getDate();
+
+        if (page.url.searchParams.has('y')) {
+            const param = Number(page.url.searchParams.get('y'));
+            y = Number.isInteger(param) && param > 0 ? param : y;
+        }
+        //
+        else if (page.url.searchParams.has('m')) {
+            const param = page.url.searchParams.get('m');
+            const match = /^(\d{4}).(\d{2})$/.exec(param ?? '');
+
+            if (match) {
+                y = Number(match[1]);
+                m = Number(match[2]);
+            }
+        }
+
+        const url = new URL(page.url.href);
+        url.searchParams.delete('y');
+        url.searchParams.delete('m');
+        url.searchParams.delete('d');
+
+        switch (view) {
+            case 'YEAR':
+                setParameter('y', y, url);
+                break;
+            case 'MONTH':
+                setParameter('m', join([y, m], '.'), url);
+                break;
+            case 'DAY':
+                setParameter('d', join([y, m, d], '.'), url);
+                break;
+        }
+    }
 </script>
 
 <div role="group" aria-label="Calendar view">
-    {#each views as { label, value } (value)}
+    {#each ['YEAR', 'MONTH', 'DAY'] as view}
+        {const active = $derived(page.url.searchParams.has(view.toLowerCase().slice(0, 1)))}
         <button
             type="button"
-            class={['btn', params.view === value && 'active']}
-            aria-pressed={params.view === value}
-            onclick={() => goto(`/calendar?view=${value}`)}
+            class={['btn', active && 'active']}
+            aria-pressed={active}
+            onclick={() => setView(view)}
         >
-            {label}
+            {view}
         </button>
     {/each}
 </div>
