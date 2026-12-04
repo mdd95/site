@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { goto } from '$app/navigation';
     import { page } from '$app/state';
     import ChevronLeft from '@lucide/svelte/icons/chevron-left';
     import ChevronRight from '@lucide/svelte/icons/chevron-right';
@@ -8,28 +7,20 @@
     import { getConfig } from './page-context.svelte.js';
     import { createWeekdayNames } from './page-utils.js';
 
-    const PARAM_NAME = 'y';
-    const MIN_YEAR = 1900;
-    const MAX_YEAR = 2100;
+    function clamp(value: number, min: number, max: number): number {
+        return Math.min(Math.max(value, min), max);
+    }
 
     const today = Temporal.Now.plainDateISO();
     const { locale, weekStart } = getConfig();
 
     const year = $derived.by(() => {
-        const param = Number(page.url.searchParams.get(PARAM_NAME));
-        const validYear = Number.isInteger(param) && param > 0 ? param : today.year;
-
-        return Math.min(Math.max(validYear, MIN_YEAR), MAX_YEAR);
+        const param = Number(page.url.searchParams.get('y'));
+        return clamp(Number.isInteger(param) && param > 0 ? param : today.year, 0, 9999);
     });
 
     async function navigateYear(offset: number) {
-        const targetYear = Math.min(Math.max(year + offset, MIN_YEAR), MAX_YEAR);
-        if (targetYear === year) return;
-        setParameter(PARAM_NAME, String(targetYear));
-    }
-
-    async function navigateThisYear() {
-        setParameter(PARAM_NAME, String(today.year));
+        setParameter('y', String(clamp(year + offset, 0, 9999)));
     }
 </script>
 
@@ -56,7 +47,7 @@
 
     <button
         type="button"
-        onclick={() => navigateThisYear()}
+        onclick={() => setParameter('y', today.year)}
         class="btn btn-secondary"
         aria-label="Goto currrent year"
     >
