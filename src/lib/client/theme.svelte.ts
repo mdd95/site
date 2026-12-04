@@ -3,7 +3,7 @@ import { MediaQuery } from 'svelte/reactivity';
 export const KEY_COLOR = 'theme-color';
 export const KEY_MODE = 'theme-mode';
 
-export const ARR_COLORS = ['classic', 'coffee'];
+export const ARR_COLORS = ['default', 'coffee', 'sakura'];
 export const ARR_MODES = ['system', 'light', 'dark'];
 
 export const SET_MODES = new Set(ARR_MODES);
